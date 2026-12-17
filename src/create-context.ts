@@ -42,6 +42,10 @@ function makeContext(component: ComponentCreator): Creator {
           this.addEventListener(contextEvent, this);
         }
 
+        connectedCallback(): void {
+          this.addEventListener(contextEvent, this);
+        }
+
         disconnectedCallback(): void {
           this.removeEventListener(contextEvent, this);
         }
