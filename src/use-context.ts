@@ -18,7 +18,7 @@ const getEmitter = (host: Host) => {
  * @return   {T}
  */
 const useContext = hook(
-  class<T> extends Hook<[Context<T>], T, Host> {
+  class <T> extends Hook<[Context<T>], T, Host> {
     Context!: Context<T>;
     value!: T;
     _ranEffect: boolean;
@@ -44,7 +44,6 @@ const useContext = hook(
     call(): void {
       if (!this._ranEffect) {
         this._ranEffect = true;
-        if (this._unsubscribe) this._unsubscribe();
         this._subscribe(this.Context);
         this.state.update();
       }
@@ -56,6 +55,7 @@ const useContext = hook(
     }
 
     _subscribe(Context: Context<T>): void {
+      if (this._unsubscribe) this._unsubscribe();
       const detail = { Context, callback: this._updater };
       const emitter = getEmitter(this.state.host);
       emitter.dispatchEvent(
@@ -77,7 +77,9 @@ const useContext = hook(
     teardown(): void {
       if (this._unsubscribe) {
         this._unsubscribe();
+        this._unsubscribe = null;
       }
+      this._ranEffect = false;
     }
   }
 );
