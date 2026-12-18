@@ -1,5 +1,11 @@
 # pion
 
+## 2.16.4
+
+### Patch Changes
+
+- 97e2698: fix(context): resubscribe consumers on reconnect and Context switch; keep moved providers alive
+
 ## 2.16.3
 
 ### Patch Changes
